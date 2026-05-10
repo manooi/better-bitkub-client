@@ -1,6 +1,6 @@
 # better-bitkub-client
 
-TypeScript rewrite of the repository's C# `bitkubwrapper` library.
+TypeScript client for working with Bitkub V3 and V4 APIs, based on Bitkub's official API documentation.
 
 ## What it includes
 
@@ -12,14 +12,13 @@ TypeScript rewrite of the repository's C# `bitkubwrapper` library.
 ## Install
 
 ```bash
-npm install
-npm run build
+npm install better-bitkub-client
 ```
 
 ## Usage
 
 ```ts
-import { BitkubV3Client, BitkubV4Client } from "./dist/index.js";
+import { BitkubV3Client, BitkubV4Client } from "better-bitkub-client";
 
 const v3 = new BitkubV3Client({
   apiKey: process.env.BITKUB_KEY!,
@@ -40,3 +39,4 @@ const withdraws = await v4.getCryptoWithdraws({ limit: 50 });
 - Requires Node 18+ for the built-in `fetch` API.
 - The default base URL is `https://api.bitkub.com`.
 - DTOs keep Bitkub's field names to make request/response handling predictable.
+- Official API reference: [bitkub/bitkub-official-api-docs](https://github.com/bitkub/bitkub-official-api-docs)
