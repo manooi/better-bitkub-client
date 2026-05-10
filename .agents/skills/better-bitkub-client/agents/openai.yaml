@@ -1,0 +1,4 @@
+interface:
+  display_name: "Better Bitkub Client"
+  short_description: "Repo guide for Bitkub client changes"
+  default_prompt: "Use $better-bitkub-client when working on this repository's clients, types, signing, exports, or docs."
