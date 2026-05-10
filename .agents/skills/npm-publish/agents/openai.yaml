@@ -1,0 +1,4 @@
+interface:
+  display_name: "NPM Publish"
+  short_description: "Safe npm release workflow"
+  default_prompt: "Use $npm-publish to prepare and publish this package to npm."
