@@ -14,7 +14,9 @@ import type {
   CryptoDepositsOptions,
   CryptoDepositsResponse,
   CryptoWithdrawsOptions,
-  CryptoWithdrawsResponse
+  CryptoWithdrawsResponse,
+  FiatDepositsOptions,
+  FiatDepositsResponse
 } from "./types/v4.js";
 
 export class BitkubV4Client extends BitkubBaseClient {
@@ -215,6 +217,34 @@ export class BitkubV4Client extends BitkubBaseClient {
         status: options.status,
         created_start: options.created_start,
         created_end: options.created_end
+      }
+    });
+  }
+
+  /**
+   * List fiat deposit transaction history.
+   *
+   * Endpoint: `GET /api/v4/fiat/deposit/history`
+   * Auth: secure endpoint
+   *
+   * Query:
+   * - `page` optional page number, default `1`, min `1`
+   * - `limit` optional page size, default `25`, max `100`
+   *
+   * Note: per the official docs, `page` and `limit` must be provided together
+   * or both omitted — providing only one returns a validation error.
+   *
+   * Replaces the deprecated `POST /api/v3/fiat/deposit-history` endpoint.
+   *
+   * @see https://api.bitkub.com/docs/endpoint/api/v4/fiat/deposit/history?method=GET
+   */
+  async getFiatDeposits(
+    options: FiatDepositsOptions = {}
+  ): Promise<FiatDepositsResponse> {
+    return this.sendSecureRequest("GET", "/api/v4/fiat/deposit/history", {
+      queryParams: {
+        page: options.page,
+        limit: options.limit
       }
     });
   }

@@ -454,8 +454,8 @@ export class BitkubV3Client extends BitkubBaseClient {
    * - `p` optional page number
    * - `lmt` optional page size
    *
-   * Note: Bitkub announced v3 fiat endpoint deprecation on 2026-06-09 in
-   * favor of Fiat v4 endpoints.
+   * @deprecated Bitkub deprecated v3 fiat endpoints on 2026-06-09. Use
+   * `BitkubV4Client#getFiatDeposits` (`GET /api/v4/fiat/deposit/history`).
    *
    * @see https://api.bitkub.com/docs/endpoint/api/v3/fiat/deposit-history?method=POST
    */

@@ -133,6 +133,23 @@ export interface CompensationsResponse {
   items: Compensation[];
 }
 
+export interface FiatPagination {
+  page: number;
+  limit: number;
+}
+
+export interface FiatDeposit {
+  txn_id: string;
+  currency: string;
+  amount: string;
+  status: string;
+  time: number;
+}
+
+export interface FiatDepositsResponse extends BitkubV4Response<FiatDeposit[]> {
+  pagination?: FiatPagination;
+}
+
 export interface ListOptions {
   page?: number;
   limit?: number;
@@ -170,3 +187,5 @@ export interface CompensationsOptions extends ListOptions {
   created_start?: string;
   created_end?: string;
 }
+
+export type FiatDepositsOptions = ListOptions;
